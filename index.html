@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Keren</title>
+    <!-- Jelaskan Kodingan ini apa -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body class="bg-amber-800 text-white min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-sm bg-amber-200 rounded-2xl shadow-2xl p-6 space-y-4">
+        
+        <!-- Untuk menampilkan gambar status kalkulator yang bisa berubah (normal, sukses, atau error), dengan efek transisi halus dan tampilan modern menggunakan Tailwind CSS -->
+        <div>
+            <img id="statusImage" 
+                 src="https://placehold.co/400x100/374151/E5E7EB?text=Kalkulator" 
+                 alt="Status Kalkulator"
+                 class="w-full rounded-lg transition-all duration-300 ease-in-out shadow-inner">
+        </div>
+
+        <!-- Untuk membuat bagian layar kalkulator, tempat menampilkan angka dan hasil dengan desain modern, gelap, dan bersih menggunakan Tailwind CSS -->
+        <div class="bg-gray-900 rounded-lg p-4 shadow-inner">
+            <input type="text" id="display" 
+                   class="w-full bg-transparent text-right text-5xl font-mono text-white border-0 outline-none p-2" 
+                   readonly 
+                   placeholder="0">
+        </div>
+
+        <!-- Kode dibawah ini membuat barisan tombol kalkulator (C, DEL, %, /) yang ditata dalam grid 4 kolom dan diberi gaya visual menggunakan Tailwind CSS -->
+        <div class="grid grid-cols-4 gap-3">
+            <!-- Membuat empat tombol utama kalkulator (Clear, Delete, Persen, dan Bagi) dengan fungsi berbeda dan desain menarik menggunakan Tailwind CSS -->
+            <button data-value="C" class="btn-calc text-2xl font-bold bg-red-600 hover:bg-red-500 rounded-lg p-5 shadow-md text-white">C</button>
+            <button data-value="DEL" class="btn-calc text-2xl font-bold bg-gray-600 hover:bg-gray-500 rounded-lg p-5 shadow-md text-white">DEL</button>
+            <button data-value="%" class="btn-calc text-2xl font-bold bg-gray-600 hover:bg-gray-500 rounded-lg p-5 shadow-md text-white">%</button>
+            <button data-value="/" class="btn-calc text-2xl font-bold bg-blue-600 hover:bg-blue-500 rounded-lg p-5 shadow-md text-white">/</button>
+
+            <!--  Kode ini membuat baris tombol angka 7, 8, 9, dan operator kali (*), tiap tombol memiliki nilai (data-value) yang akan digunakan oleh JavaScript untuk menampilkan angka atau menjalankan operasi perkalian pada kalkulator  -->
+            <button data-value="7" class="btn-calc text-2xl font-bold bg-yellow-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">7</button>
+            <button data-value="8" class="btn-calc text-2xl font-bold bg-yellow-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">8</button>
+            <button data-value="9" class="btn-calc text-2xl font-bold bg-yellow-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">9</button>
+            <button data-value="*" class="btn-calc text-2xl font-bold bg-blue-600 hover:bg-blue-500 rounded-lg p-5 shadow-md text-white">*</button>
+
+            <!--  Kode ini membuat baris tombol angka 4, 5, 6, dan tombol operator pengurangan (-)  -->
+            <button data-value="4" class="btn-calc text-2xl font-bold bg-yellow-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">4</button>
+            <button data-value="5" class="btn-calc text-2xl font-bold bg-yellow-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">5</button>
+            <button data-value="6" class="btn-calc text-2xl font-bold bg-yellow-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">6</button>
+            <button data-value="-" class="btn-calc text-2xl font-bold bg-blue-600 hover:bg-blue-500 rounded-lg p-5 shadow-md text-white">-</button>
+
+            <!--  Kode ini membuat barisan tombol angka 1, 2, 3, dan operator tambah (+), setiap tombol memiliki fungsi tertentu, angka untuk input, dan + untuk operasi penjumlahan  -->
+            <button data-value="1" class="btn-calc text-2xl font-bold bg-yellow-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">1</button>
+            <button data-value="2" class="btn-calc text-2xl font-bold bg-yellow-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">2</button>
+            <button data-value="3" class="btn-calc text-2xl font-bold bg-yellow-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">3</button>
+            <button data-value="+" class="btn-calc text-2xl font-bold bg-blue-600 hover:bg-blue-500 rounded-lg p-5 shadow-md text-white">+</button>
+
+            <!--  Kode ini membuat barisan terakhir tombol kalkulator, yaitu: tombol angka 0 (lebih besar), tolbol titik (.) untuk desimal, tombol sama dengan (+) untuk menghitung hasil  -->
+            <button data-value="0" class="btn-calc col-span-2 text-2xl font-bold bg-yellow-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">0</button>
+            <button data-value="." class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">.</button>
+            <button data-value="=" class="btn-calc text-2xl font-bold bg-green-600 hover:bg-green-200 rounded-lg p-5 shadow-md text-white">=</button>
+        </div>
+
+    </div>
+
+    <script src="js.js"></script>
+</body>
+</html>
